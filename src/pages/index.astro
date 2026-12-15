@@ -11,13 +11,14 @@ const links = [
 	title="Ben D'Alessandro"
 	description="Ben D'Alessandro, first-year at Duke studying engineering and computer science."
 >
-	<main class="mx-auto flex min-h-screen max-w-2xl flex-col justify-center px-6 py-16">
-		<h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Ben D'Alessandro</h1>
-		<p class="mt-3 text-lg leading-relaxed opacity-75 sm:text-xl">
+	<!-- Full-width page: uses the same side padding as the header, no centered column. -->
+	<main class="flex w-full flex-1 flex-col justify-center px-6 pt-8 pb-24 sm:px-10 lg:px-16">
+		<h1 class="text-5xl leading-[1.05] font-semibold tracking-tight sm:text-7xl lg:text-8xl">Ben D'Alessandro</h1>
+		<p class="mt-5 max-w-3xl text-xl leading-relaxed opacity-75 sm:text-2xl">
 			First-year at Duke studying engineering and computer science.
 		</p>
 
-		<ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-lg">
+		<ul class="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-lg sm:text-xl">
 			{
 				links.map(({ label, href }) => (
 					<li>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects, statusLabel, formatMonth } from '../../lib/projects';
+
+const projects = await getProjects();
+---
+
+<BaseLayout title="Projects · Ben D'Alessandro" description="Projects by Ben D'Alessandro.">
+	<main class="mx-auto w-full max-w-2xl flex-1 px-6 py-12 sm:py-16">
+		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Projects</h1>
+
+		{
+			projects.length === 0 ? (
+				<p class="mt-6 text-lg leading-relaxed opacity-75">Project write-ups are on the way.</p>
+			) : (
+				<ul class="mt-10 space-y-10">
+					{projects.map((p) => (
+						<li>
+							<a href={`/projects/${p.id}/`} class="group block">
+								<h2 class="text-xl font-semibold underline decoration-transparent underline-offset-4 group-hover:decoration-current">
+									{p.data.title}
+									{p.data.draft && <span class="ml-2 align-middle text-xs font-normal uppercase tracking-wide opacity-60">Draft</span>}
+								</h2>
+								<p class="mt-2 leading-relaxed opacity-75">{p.data.summary}</p>
+								<p class="mt-2 text-sm opacity-60">
+									{formatMonth(p.data.date)} · {statusLabel[p.data.status]}
+									{p.data.tags.length > 0 && <> · {p.data.tags.join(', ')}</>}
+								</p>
+							</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</main>
+</BaseLayout>

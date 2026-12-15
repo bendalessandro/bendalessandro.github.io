@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
 	title: string;
@@ -10,16 +12,23 @@ const { title, description } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="color-scheme" content="light dark" />
+		<!-- Light by default; apply a saved dark choice before the page paints (no flash). -->
+		<script is:inline>
+			try {
+				if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+			} catch {}
+		</script>
 		<title>{title}</title>
 		{description && <meta name="description" content={description} />}
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
 	</head>
-	<body class="min-h-screen bg-[Canvas] text-[CanvasText] font-sans antialiased">
+	<body class="flex min-h-screen flex-col bg-[Canvas] text-[CanvasText] font-sans antialiased">
+		<Header />
 		<slot />
+		<Footer />
 	</body>
 </html>

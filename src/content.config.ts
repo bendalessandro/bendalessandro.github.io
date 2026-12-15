@@ -1,0 +1,27 @@
+import { defineCollection } from 'astro:content';
+import { glob } from 'astro/loaders';
+import { z } from 'astro/zod';
+
+// One folder per project: src/content/projects/<project-name>/index.md
+// The folder name becomes the URL: /projects/<project-name>
+const projects = defineCollection({
+	loader: glob({ pattern: '**/index.md', base: './src/content/projects' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			summary: z.string(),
+			date: z.coerce.date(),
+			role: z.string(),
+			team: z.string().optional(),
+			tools: z.array(z.string()),
+			status: z.enum(['in-progress', 'complete', 'archived']),
+			tags: z.array(z.string()).default([]),
+			links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+			cover: image().optional(),
+			featured: z.boolean().default(false),
+			// Drafts show in `npm run dev` but are left out of the production build.
+			draft: z.boolean().default(false),
+		}),
+});
+
+export const collections = { projects };

@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects, statusLabel, formatMonth, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+	const projects = await getProjects();
+	return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const { data } = project;
+const { Content } = await render(project);
+
+const facts = [
+	['Role', data.role],
+	['Team', data.team],
+	['When', formatMonth(data.date)],
+	['Status', statusLabel[data.status]],
+	['Tools', data.tools.join(', ')],
+].filter(([, value]) => value) as [string, string][];
+---
+
+<BaseLayout title={`${data.title} · Ben D'Alessandro`} description={data.summary}>
+	<main class="mx-auto w-full max-w-2xl flex-1 px-6 py-12 sm:py-16">
+		<a href="/projects/" class="text-sm opacity-60 hover:opacity-100">← All projects</a>
+
+		<h1 class="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+			{data.title}
+			{data.draft && <span class="ml-2 align-middle text-sm font-normal uppercase tracking-wide opacity-60">Draft</span>}
+		</h1>
+		<p class="mt-3 text-lg leading-relaxed opacity-75">{data.summary}</p>
+
+		{data.cover && <Image src={data.cover} alt="" class="mt-8 w-full rounded-lg" />}
+
+		<dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y border-current/15 py-5 text-sm">
+			{
+				facts.map(([label, value]) => (
+					<>
+						<dt class="opacity-60">{label}</dt>
+						<dd>{value}</dd>
+					</>
+				))
+			}
+			{
+				data.links.length > 0 && (
+					<>
+						<dt class="opacity-60">Links</dt>
+						<dd class="flex flex-wrap gap-x-4">
+							{data.links.map((link) => (
+								<a href={link.href} class="underline underline-offset-4">{link.label}</a>
+							))}
+						</dd>
+					</>
+				)
+			}
+		</dl>
+
+		<article class="writeup mt-10">
+			<Content />
+		</article>
+	</main>
+</BaseLayout>
