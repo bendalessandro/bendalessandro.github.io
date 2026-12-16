@@ -15,6 +15,8 @@ const projects = defineCollection({
 			team: z.string().optional(),
 			tools: z.array(z.string()),
 			status: z.enum(['in-progress', 'complete', 'archived']),
+			// Section used by the filter on /projects/. Labels and order live in src/lib/projects.ts.
+			category: z.enum(['engineering', 'research', 'math-modeling']),
 			tags: z.array(z.string()).default([]),
 			links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
 			cover: image().optional(),

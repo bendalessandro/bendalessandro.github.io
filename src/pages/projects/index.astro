@@ -1,8 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getProjects, statusLabel, formatMonth } from '../../lib/projects';
+import { getProjects, statusLabel, categoryLabel, categoryOrder, formatMonth } from '../../lib/projects';
 
 const projects = await getProjects();
+
+// Only offer filters for sections that have projects, and only if there's more than one.
+const categories = categoryOrder.filter((c) => projects.some((p) => p.data.category === c));
+// Styled like the header nav: quiet text, underlined when selected.
+const filterClass =
+	'cursor-pointer underline-offset-4 opacity-60 hover:underline hover:opacity-100 aria-pressed:underline aria-pressed:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4';
 ---
 
 <BaseLayout title="Projects · Ben D'Alessandro" description="Projects by Ben D'Alessandro.">
@@ -10,12 +16,28 @@ const projects = await getProjects();
 		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Projects</h1>
 
 		{
+			categories.length > 1 && (
+				// Hidden until the script runs; without JavaScript the full list still shows.
+				<div id="project-filter" hidden role="group" aria-label="Filter projects by section" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+					<button type="button" data-filter="all" aria-pressed="true" class={filterClass}>
+						All
+					</button>
+					{categories.map((c) => (
+						<button type="button" data-filter={c} aria-pressed="false" class={filterClass}>
+							{categoryLabel[c]}
+						</button>
+					))}
+				</div>
+			)
+		}
+
+		{
 			projects.length === 0 ? (
 				<p class="mt-6 text-lg leading-relaxed opacity-75">Project write-ups are on the way.</p>
 			) : (
 				<ul class="mt-10 space-y-10">
 					{projects.map((p) => (
-						<li>
+						<li data-category={p.data.category}>
 							<a href={`/projects/${p.id}/`} class="group block">
 								<h2 class="text-xl font-semibold underline decoration-transparent underline-offset-4 group-hover:decoration-current">
 									{p.data.title}
@@ -23,8 +45,7 @@ const projects = await getProjects();
 								</h2>
 								<p class="mt-2 leading-relaxed opacity-75">{p.data.summary}</p>
 								<p class="mt-2 text-sm opacity-60">
-									{formatMonth(p.data.date)} · {statusLabel[p.data.status]}
-									{p.data.tags.length > 0 && <> · {p.data.tags.join(', ')}</>}
+									{categoryLabel[p.data.category]} · {formatMonth(p.data.date)} · {statusLabel[p.data.status]}
 								</p>
 							</a>
 						</li>
@@ -34,3 +55,33 @@ const projects = await getProjects();
 		}
 	</main>
 </BaseLayout>
+
+<script>
+	const bar = document.getElementById('project-filter');
+
+	if (bar) {
+		const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+		const items = [...document.querySelectorAll<HTMLElement>('li[data-category]')];
+		const valid = new Set(buttons.map((b) => b.dataset.filter));
+
+		const apply = (filter: string) => {
+			for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+			for (const li of items) li.hidden = filter !== 'all' && li.dataset.category !== filter;
+
+			// Keep the choice in the URL (?section=research) so it survives reloads and can be shared.
+			const url = new URL(location.href);
+			if (filter === 'all') url.searchParams.delete('section');
+			else url.searchParams.set('section', filter);
+			history.replaceState(null, '', url);
+		};
+
+		bar.addEventListener('click', (event) => {
+			const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+			if (button?.dataset.filter) apply(button.dataset.filter);
+		});
+
+		const initial = new URL(location.href).searchParams.get('section');
+		apply(initial && valid.has(initial) ? initial : 'all');
+		bar.hidden = false;
+	}
+</script>

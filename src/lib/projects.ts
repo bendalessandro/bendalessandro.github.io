@@ -14,6 +14,15 @@ export const statusLabel: Record<Project['data']['status'], string> = {
 	archived: 'Archived',
 };
 
+/** Filter sections on /projects/, in button order. Add a category here and in content.config.ts. */
+export const categoryLabel: Record<Project['data']['category'], string> = {
+	engineering: 'Engineering',
+	research: 'Research',
+	'math-modeling': 'Math Modeling',
+};
+
+export const categoryOrder = Object.keys(categoryLabel) as Project['data']['category'][];
+
 export function formatMonth(date: Date): string {
 	return date.toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
