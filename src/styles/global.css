@@ -6,9 +6,11 @@
 
 :root {
 	color-scheme: light;
+	--image-shadow: 0 1px 3px rgb(0 0 0 / 0.12), 0 4px 14px rgb(0 0 0 / 0.1);
 }
 :root[data-theme='dark'] {
 	color-scheme: dark;
+	--image-shadow: 0 1px 3px rgb(0 0 0 / 0.5), 0 4px 14px rgb(0 0 0 / 0.45);
 }
 
 /* Theme-toggle cross-fade (see Header.astro). */
@@ -56,7 +58,31 @@
 		font-weight: 600;
 	}
 	.writeup img {
-		border-radius: 0.5rem;
+		margin-inline: auto;
+		box-shadow: var(--image-shadow);
+	}
+	/* Captions: an italic paragraph right after an image. */
+	.writeup p:has(> img) + p:has(> em:first-child) {
+		text-align: center;
+	}
+	/* Two photos side by side at equal height. Set --a and --b to each photo's width / height. */
+	.writeup .photo-pair p:first-child {
+		display: flex;
+		gap: 0.75rem;
+	}
+	.writeup .photo-pair img {
+		flex: var(--a) 1 0;
+		min-width: 0;
+	}
+	.writeup .photo-pair img:last-child {
+		flex-grow: var(--b);
+	}
+	/* A narrower image. */
+	.writeup .figure-small img {
+		width: 34rem;
+	}
+	.writeup :is(.photo-pair, .figure-small) p + p {
+		margin-top: 1.25em;
 	}
 	.writeup code {
 		font-size: 0.9em;

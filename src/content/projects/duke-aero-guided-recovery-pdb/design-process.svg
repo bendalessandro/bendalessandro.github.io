@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" font-family="Helvetica, Arial, sans-serif" text-anchor="middle">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0L10 5L0 10z" fill="#555"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="430" rx="12" fill="#fafafa"/>
+  <g stroke="#555" stroke-width="2">
+    <rect x="30" y="40" width="340" height="140" rx="10" fill="#e8e8e8"/>
+    <rect x="430" y="40" width="340" height="140" rx="10" fill="#d3e4f7"/>
+    <rect x="830" y="40" width="340" height="140" rx="10" fill="#f8d5d5"/>
+    <rect x="30" y="250" width="340" height="140" rx="10" fill="#d7ead4"/>
+    <rect x="430" y="250" width="340" height="140" rx="10" fill="#fff1cc"/>
+    <rect x="830" y="250" width="340" height="140" rx="10" fill="#e2d4f1"/>
+  </g>
+  <g fill="none" stroke="#555" stroke-width="3" marker-end="url(#arrow)">
+    <path d="M374 110H426"/><path d="M774 110H826"/>
+    <path d="M1000 184V215H200V246"/>
+    <path d="M374 320H426"/><path d="M774 320H826"/>
+  </g>
+  <g font-size="26" font-weight="bold" fill="#222">
+    <text x="200" y="103">1. Requirements</text>
+    <text x="600" y="103">2. Trade tables</text>
+    <text x="1000" y="103">3. Part selection</text>
+    <text x="200" y="313">4. Schematic</text>
+    <text x="600" y="313">5. Wiring check</text>
+    <text x="1000" y="313">6. PCB layout</text>
+  </g>
+  <g font-size="23" fill="#333">
+    <text x="200" y="141">Review earlier designs</text>
+    <text x="600" y="141">Compare options</text>
+    <text x="1000" y="141">Estimate power and heat</text>
+    <text x="200" y="351">Draw the circuit in KiCad</text>
+    <text x="600" y="351">Check against datasheets</text>
+    <text x="1000" y="351">Done by teammates</text>
+  </g>
+</svg>
