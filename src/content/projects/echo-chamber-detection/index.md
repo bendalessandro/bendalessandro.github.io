@@ -74,6 +74,10 @@ Finally, I normalized the composite scores such that the lowest score was 0 and 
 
 The Python script that runs the pipeline saves the thread and subreddit scores to separate CSV files. It also saves the classified comments so that I can change the weights and recalculate the scores without running both classifiers again.
 
+### Challenges
+
+The hardest part of this project was defining the score. I had to turn a vague idea, the echo chamber, into something I could measure, then choose the metrics and their weights. I relied on prior research and feedback from my advisor, and I reduced the scope of the project. Decisions about the data and definitions ultimately took more work than the code.
+
 ## Results
 
 Of the 40 subreddits, r/movies, r/Drugs, and r/relationships ranked highest, while r/Libertarian, r/unitedkingdom, and r/guns ranked lowest.
@@ -106,4 +110,6 @@ These correlations describe how the individual metrics vary with the score I cal
 
 Computing power limited the size of my sample. Since I selected the subreddits with the most conversations, the sample is also more representative of activity in large, text-based communities than of Reddit as a whole.
 
-I would expand the sample, use reply networks to determine which users interact with one another, and calibrate the weights against independently labeled communities.
+If I started over, I would arrange for more computing power early so that I could analyze a larger sample. I would also narrow the question to one signal or one type of community and study it in more depth.
+
+Future work could use reply networks to determine which users interact with one another and calibrate the weights against independently labeled communities.

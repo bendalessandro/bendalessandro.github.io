@@ -42,6 +42,10 @@ We converted the transportation counts to percentages in Excel. A teammate then 
 
 We used K-means clustering to classify neighborhoods with similar component scores as having low, medium or high vulnerability.
 
+### Challenges
+
+The hardest parts were the missing information and the 14-hour time limit. We split up the work, simplified the problem, and referred to the underlying physics.
+
 ## Results
 
 For a one-story, 88 m² house with 75% of the roof in the shade, the predicted indoor temperature lagged behind the outdoor temperature by about an hour and a half.
@@ -57,3 +61,5 @@ We predicted a peak demand of 3,394 MW in 2043, with a 95% prediction interval o
 I assumed all homes had the same insulation and roofing material and did not account for humidity or wind.
 
 Year barely predicted peak demand (R² = 0.073). We had only 10 data points to extrapolate 20 years into the future. The medium and high vulnerability groups overlapped considerably.
+
+If I did this again, I would compare the model’s predictions with measured indoor temperatures.

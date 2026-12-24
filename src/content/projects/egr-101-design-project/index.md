@@ -46,7 +46,7 @@ We compared 11 complete designs using a Pugh matrix. For each criterion, we chos
 
 We weighted durability and environmental resistance at 25% each, operating time and detection range at 15% each, and ease of installation and intuitive use at 10% each. We excluded portability and cost from the score because the sensors weighed very little relative to our 50 lb limit and Skanska did not want cost to limit the designs we considered.
 
-The highest-scoring design (3.95 out of 5) combined a camera and radar with ultra-wideband (UWB) tags to identify pedestrians, directional speakers, and one large screen. I prototyped the UWB system, but we dropped the tags from the final design.
+The highest-scoring design (3.95 out of 5) combined a camera and radar with ultra-wideband (UWB) tags to identify pedestrians, directional speakers, and one large screen. I prototyped the UWB system, but we dropped the tags from the final design. There was not enough time in the semester to integrate a second component, so we focused on our primary system.
 
 ## Implementation
 
@@ -89,6 +89,10 @@ A switch on the display changes which camera feed is shown. When the radar detec
 
 </div>
 
+### Challenges
+
+The hardest part of this project was working as a team toward a long-term goal. The hardest technical problem was getting all of the components to work and fit together. We tested the parts separately before combining them, then revised the design over several rounds of testing. We did not fully solve this problem, and we had to reduce the scope of the project.
+
 ## Results
 
 ### Detection range and operating time
@@ -118,3 +122,5 @@ We planned to ask operators to rate how easy the device was to learn, how distra
 ## Next Steps
 
 We would test a higher-capacity battery pack and a radar with a longer range. We would also try stronger magnets for the mounts, evaluate whether machining the parts out of aluminum improves their durability, and test the device with telehandler operators on site.
+
+If I started over, I would involve telehandler operators earlier in the project. I would also set targets for detection range and operating time that better matched our budget and schedule.

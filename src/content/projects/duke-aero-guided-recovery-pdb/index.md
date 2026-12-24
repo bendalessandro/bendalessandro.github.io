@@ -58,6 +58,10 @@ Before layout, I used an AI model to check the wiring pin by pin against each pa
 
 My teammates did the printed circuit board (PCB) layout, which determines the physical placement of the parts and the paths of the connections between them. My involvement in the layout was minimal.
 
+### Challenges
+
+Power conversion was new to me, so the hardest part was learning power design as I went. I relied on advice and feedback from more experienced teammates.
+
 ## Results
 
 We finalized the first revision of the board on November 16, 2026. We have ordered the board, but as of December 23 it has not arrived. We have yet to assemble or test it.
@@ -65,3 +69,5 @@ We finalized the first revision of the board on November 16, 2026. We have order
 ## Next Steps
 
 Once the board arrives, we plan to assemble it and test it on the bench. We will check power regulation and whether the flight computer can communicate with its sensors. We then plan to use a hardware-in-the-loop test rig, which allows us to test the flight computer under simulated flight conditions.
+
+If I started over, I would ask my teammates to review the design at earlier stages.

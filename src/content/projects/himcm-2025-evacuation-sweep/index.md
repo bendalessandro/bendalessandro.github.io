@@ -48,6 +48,10 @@ For the hospital ward, we ran 500 trials for each number of responders from 5 to
 
 For our sensitivity analysis, we varied both the number of occupants and the number of responders. We used Matplotlib to plot the minimum sweep time for each combination on a heat map.
 
+### Challenges
+
+The hardest part was the time it took to run hundreds of trials for every setup. To make this manageable, we simplified the rules and organized the code.
+
 ## Results
 
 In the hospital ward with 10 occupants, adding a sixth responder decreased the mean sweep time by 241 seconds. By comparison, adding a fifteenth responder decreased it by 26 seconds.
@@ -65,3 +69,5 @@ Our team received the Successful Participant designation.
 We assumed that anyone able to evacuate independently had already left. The remaining occupants stayed in place until a responder found them. In an actual evacuation, an occupant could enter a room that a responder had already checked.
 
 The fastest of 500 trials depended in part on where we placed the occupants. We could not determine whether the responders’ routes in that trial were optimal.
+
+If I did this again, I would start the paper earlier and write it alongside the modeling.

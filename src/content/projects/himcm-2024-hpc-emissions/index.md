@@ -52,6 +52,10 @@ We fit a line to global carbon intensity data from 2000 to 2023 and extrapolated
 
 We assumed that all of the electrical energy used by supercomputers was eventually converted to heat. The LUMI supercomputer supplies heat to buildings in Kajaani through the city’s district heating system. We also looked at a proposal to use waste heat from the University of Edinburgh’s supercomputer to heat homes. To estimate how many homes it could heat, we divided its annual heat output by the annual heating requirement of an average U.S. home.
 
+### Challenges
+
+The hardest part was defining the problem. We had to decide what counted as high-performance computing and what to include in our estimate. We split up the work, did a lot of research, and narrowed the scope using assumptions we could justify.
+
 ## Results
 
 We estimated that supercomputers worldwide had roughly 300 million cores and drew about 1 GW of power when active.
@@ -63,3 +67,5 @@ Our paper received a Meritorious designation, placing us in approximately the to
 ## Limitations
 
 We assumed that the relationship between rank and core count held for tens of thousands of computers outside the TOP500. We used U.S. carbon intensity data to approximate the global average in 2024, although the sources of electricity vary by country. Our model excluded emissions from manufacturing the computers and building the facilities that house them.
+
+If I did this again, I would start writing the paper earlier, alongside the modeling.

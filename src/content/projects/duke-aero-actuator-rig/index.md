@@ -62,6 +62,10 @@ I will plot the difference between the measured and commanded angles over time a
 
 Finally, we will have the servo make several revolutions in each direction so that it has time to reach its maximum speed. When we plot angle against time, the portion of the graph where the servo is moving at a constant speed should be linear. The slope of this section gives us the change in angle per unit of time. We will compare the magnitudes of the slopes for the two directions at each tension.
 
+### Challenges
+
+The hardest part so far has been building the model, specifically describing the servo’s delay, speed and response to line tension. I started with a simple version and added detail only where it was needed.
+
 ## Results
 
 The rig is designed in CAD. We have not built it or started testing, so there are no measurements yet.

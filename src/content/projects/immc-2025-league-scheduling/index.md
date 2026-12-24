@@ -47,6 +47,10 @@ Simulated annealing accepts any swap that lowers the cost. To explore other sche
 
 We added clubs from Canada, Colombia, the Netherlands, and Uruguay. With 24 teams, each would play 46 games. To maintain the length of the season, we proposed playing approximately every six days instead of every seven.
 
+### Challenges
+
+The hardest part was deciding what makes a schedule fair and expressing that as a cost. We based our decisions on research. I also came across simulated annealing while researching ways to solve the problem.
+
 ## Results
 
 After 100,000 steps, the cost fell from 23,308 for one randomly generated schedule to 9,775, a 58% decrease.
@@ -60,3 +64,5 @@ We submitted the schedule and a letter explaining our recommendations. Our team 
 ## Limitations
 
 The climate cost ignores differences in temperature and humidity within a climate group. Simulated annealing does not guarantee the lowest possible cost. A low total cost can also mask differences in travel between teams.
+
+If I did this again, I would add more factors to the cost function, such as rest days or balance between teams.

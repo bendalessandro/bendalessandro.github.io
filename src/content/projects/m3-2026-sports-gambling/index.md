@@ -44,6 +44,10 @@ We assumed a mean annual loss of $328 and a median of $75 by applying a 10% loss
 
 For the third question, we subtracted the estimated annual loss from the household’s disposable income to determine how much money remained. We divided the loss by disposable income before betting to calculate the fraction lost. We also compared annual losses to average annual entertainment spending by age group.
 
+### Challenges
+
+The hardest part was modeling risk, or turning survey answers into a score for how risky a person’s betting is. We split up the questions and stated our simplifying assumptions in the paper.
+
 ## Results
 
 The distribution of disposable income was heavily skewed to the right. Many simulated households had little to no money left over, while a small fraction had over $100,000 a year.
@@ -55,3 +59,7 @@ The distribution of disposable income was heavily skewed to the right. Many simu
 ## Limitations
 
 We treated age, gender and education level as independent and assumed that each person’s betting habits remained constant over time. We fit the loss curve to only two points and placed no upper limit on losses. The model did not account for bettors who made money over the course of a year.
+
+If I did this again, I would base the loss estimates on more than two values and account for how age, gender and education relate to one another. I would also simplify the model so that the results are easier to check.
+
+This was the last of my five math modeling contests. Over that time, I improved most at simplifying a problem and justifying my assumptions, and at dividing and combining work with a team under time pressure.
