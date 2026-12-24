@@ -1,5 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectImage from '../components/ProjectImage.astro';
+import { getFeatured } from '../lib/projects';
+
+const featured = await getFeatured();
 
 const links = [
 	{ label: 'GitHub', href: 'https://github.com/bendalessandro' },
@@ -12,28 +16,49 @@ const links = [
 	description="Ben D'Alessandro, first-year at Duke studying engineering and computer science."
 >
 	<!-- Full-width page: uses the same side padding as the header, no centered column. -->
-	<main class="flex w-full flex-1 flex-col justify-center px-6 pt-8 pb-24 sm:px-10 lg:px-16">
-		<h1 class="text-5xl leading-[1.05] font-semibold tracking-tight sm:text-7xl lg:text-8xl">Ben D'Alessandro</h1>
-		<p class="mt-5 max-w-3xl text-xl leading-relaxed opacity-75 sm:text-2xl">
-			First-year at Duke studying engineering and computer science.
-		</p>
+	<main class="flex w-full flex-1 flex-col px-6 sm:px-10 lg:px-16">
+		<!-- Fills the first screen down to the "Selected projects" row, so no image is cut off. 8rem = header + that row + its gap. -->
+		<section class="flex min-h-[calc(100svh-8rem)] flex-col justify-center py-12">
+			<h1 class="-ml-[0.04em] font-name text-5xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-7xl lg:text-8xl">Ben D'Alessandro</h1>
+			<div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-16 gap-y-4 text-xl sm:text-2xl">
+				<p class="leading-snug text-balance">First-year at Duke studying engineering and computer science.</p>
+				<ul class="flex gap-x-8">
+					{
+						links.map(({ label, href }) => (
+							<li>
+								<a href={href} rel="me" class="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">
+									{label}
+								</a>
+							</li>
+						))
+					}
+				</ul>
+			</div>
+		</section>
 
-		<ul class="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-lg sm:text-xl">
-			{
-				links.map(({ label, href }) => (
-					<li>
-						<a
-							href={href}
-							rel="me"
-							class="underline decoration-1 underline-offset-4 opacity-90 hover:decoration-2 hover:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4"
-						>
-							{label}
-						</a>
-					</li>
-				))
-			}
-		</ul>
-
-		<p class="mt-16 text-sm opacity-60">Full site in progress.</p>
+		{
+			featured.length > 0 && (
+				<section aria-labelledby="selected-projects" class="pb-20">
+					<div class="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
+						<h2 id="selected-projects" class="text-2xl font-bold tracking-tight">Selected projects</h2>
+						<a href="/projects/" class="text-accent underline decoration-1 underline-offset-4 hover:decoration-2">All projects</a>
+					</div>
+					<ul class="mt-6 grid gap-x-8 gap-y-10 lg:grid-cols-3">
+						{featured.map(({ id, data }) => (
+							<li>
+								<a href={`/projects/${id}/`} class="group block sm:grid sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-x-10 lg:block">
+									{data.cover && <ProjectImage src={data.cover} background={data.coverBackground} sizes="(width >= 64rem) 31vw, (width >= 40rem) 14rem, 100vw" eager class="aspect-3/2 sm:col-start-2 sm:row-start-1 sm:self-start" />}
+									<div class="mt-4 sm:col-start-1 sm:row-start-1 sm:mt-0 lg:mt-4">
+									<h3 class="text-xl leading-snug font-semibold tracking-tight underline-offset-4 group-hover:text-accent group-hover:underline">
+										{data.title}
+									</h3>
+									</div>
+								</a>
+							</li>
+						))}
+					</ul>
+				</section>
+			)
+		}
 	</main>
 </BaseLayout>

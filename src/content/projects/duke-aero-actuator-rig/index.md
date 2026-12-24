@@ -9,7 +9,8 @@ tools: [Arduino, magnetic angle sensor, load cell, Onshape, 3D printing]
 status: in-progress
 tags: [aerospace, testing, controls, embedded]
 category: engineering
-featured: false
+cover: ./rocket-servo-actuator-test-rig-cad.png
+featured: 3
 draft: true
 ---
 
@@ -39,7 +40,7 @@ I designed the rig to measure the angle of the spool with a magnetic angle senso
 
 <div class="figure-small">
 
-![CAD model of the servo and spool held in a mounting frame.](./rocket-servo-actuator-test-rig-cad.png)
+![3D CAD model of a servo mounted in a gray-and-blue frame, turning a flanged spool next to a small sensor circuit board fixed to the opposite bracket.](./rocket-servo-actuator-test-rig-cad.png)
 
 *The servo and spool assembly I designed in Onshape.*
 

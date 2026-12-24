@@ -8,7 +8,7 @@ tools: [Python, NetworkX, NumPy, Matplotlib, Jupyter, Monte Carlo simulation]
 status: complete
 tags: [math-modeling, simulation, python]
 category: math-modeling
-featured: false
+cover: ./hospital-floor-graph.png
 draft: true
 ---
 
@@ -56,7 +56,7 @@ The hardest part was the time it took to run hundreds of trials for every setup.
 
 In the hospital ward with 10 occupants, adding a sixth responder decreased the mean sweep time by 241 seconds. By comparison, adding a fifteenth responder decreased it by 26 seconds.
 
-![Box plots showing mean sweep time decreasing from 2,182 seconds with 5 responders to 1,141.7 seconds with 15.](./hospital-sweep-time-boxplot.png)
+![Box plot of sweep time (s) vs. 5 to 15 responders. Mean time falls with diminishing returns from 2,182.0 s at 5 responders to 1,141.7 s at 15, while the spread narrows by roughly half.](./hospital-sweep-time-boxplot.png)
 
 *Hospital sweep times for 500 trials per responder count. The numbers above the boxes are means.*
 

@@ -9,7 +9,7 @@ tools: [KiCad, kicad-cli, Git/GitLab]
 status: in-progress
 tags: [aerospace, embedded, pcb, hardware, power-electronics]
 category: engineering
-featured: false
+cover: ./power-board-3d-model.png
 draft: true
 ---
 
@@ -39,7 +39,7 @@ In addition to the power used by the flight computer and steering mechanism, I h
 
 I used these calculations to rule out parts that could handle the typical demand but would not meet the peak requirement. For each section, I documented which parts I chose and where the circuit design came from. I then checked the completed parts list against the datasheets.
 
-![Requirements and review of earlier designs, trade tables, part selection, the KiCad schematic, a wiring check against datasheets, and PCB layout by teammates.](./design-process.svg)
+![Flowchart: requirements and earlier designs, trade tables, part selection with power and heat estimates, KiCad schematic, datasheet wiring check, and PCB layout by teammates.](./design-process.svg)
 
 *The design process, from determining the power requirements to laying out the board.*
 
@@ -58,6 +58,10 @@ KiCad’s electrical rules check did not flag any errors in the completed schema
 Before layout, I used an AI model to check the wiring pin by pin against each part’s datasheet. For this check, I used a netlist exported from KiCad, which identifies the pins that are electrically connected to one another. I also asked the model to repeat my calculations using the equations in the datasheets. The model then compared its results with my design notes, which it had not seen during the initial check.
 
 My teammates did the printed circuit board (PCB) layout, which determines the physical placement of the parts and the paths of the connections between them. My involvement in the layout was minimal.
+
+![3D model of a green circuit board with a curved cutout at one end, mounting holes, a large cylindrical capacitor and groups of smaller parts.](./power-board-3d-model.png)
+
+*A 3D model of the board. My teammates did the layout.*
 
 ### Challenges
 

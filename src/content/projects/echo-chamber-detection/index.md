@@ -12,7 +12,9 @@ category: research
 links:
   - label: Code, paper and poster on GitHub
     href: https://github.com/bendalessandro/scientific-research-archive
-featured: false
+cover: ./ranking.png
+coverBackground: '#fafafa'
+featured: 2
 draft: true
 ---
 
@@ -20,7 +22,7 @@ draft: true
 
 For my independent research project at Westtown School, I developed a Python pipeline to measure how concentrated the discussion is in a given Reddit community. I proposed the research question and scoring framework and refined both with feedback from my advisor. I wrote most of the code and presented my research at a Westtown school event.
 
-![Ben D’Alessandro standing beside the printed research poster.](./reddit-echo-chamber-poster-portrait.jpg)
+![Ben D’Alessandro stands beside his blue-and-white Reddit echo-chamber research poster, which sits propped on a wooden table behind a closed laptop.](./reddit-echo-chamber-poster-portrait.jpg)
 
 *With the printed poster.*
 
@@ -28,7 +30,7 @@ In an echo chamber, users are primarily exposed to information that reinforces t
 
 Much of the research I reviewed involved analyzing how information was shared on Twitter. For instance, researchers could use retweets to determine which users were distributing partisan content and how far that content spread. Comparatively little of the research I found dealt with political discourse on smaller, pseudonymous forums.
 
-![Research poster titled “Which artificial intelligence and natural language processing techniques are effective at quantifying and identifying echo chambers on the internet?”](./poster.jpg)
+![Three-column research poster on identifying echo chambers with AI and NLP. It includes abstract, methods flowcharts, four results charts, discussion, and conclusion.](./poster.jpg)
 
 *The poster I presented at Westtown. [View the full-size PDF](https://github.com/bendalessandro/scientific-research-archive/blob/main/project/poster/research_poster_final.pdf).*
 
@@ -42,7 +44,7 @@ I shuffled the threads in each subreddit using a fixed random seed so I could re
 
 I then filtered out comments from bots, deleted or removed comments, and responses shorter than three words. Specifically, I excluded AutoModerator and usernames ending in “bot,” as well as empty comments and those containing only “[deleted]” or “[removed].” After filtering, I kept up to 50 comments per thread, for a total of 20,316 comments.
 
-![Six-step pipeline: load the Reddit archive, sample and clean text, classify each comment, model topics, combine the features, then score and rank.](./pipeline.svg)
+![Six-step flowchart: load ConvoKit data, sample 40 subreddits and 997 threads, classify sentiment and lean with BERT, model topics with LDA, combine features, and score and rank.](./pipeline.svg)
 
 *The analysis pipeline, from raw Reddit data to ranked communities.*
 
@@ -83,7 +85,7 @@ The hardest part of this project was defining the score. I had to turn a vague i
 
 Of the 40 subreddits, r/movies, r/Drugs, and r/relationships ranked highest, while r/Libertarian, r/unitedkingdom, and r/guns ranked lowest.
 
-![Chart of all 40 subreddits by distance from the median raw score, from r/movies at the top to r/Libertarian at the bottom.](./ranking.png)
+![Diverging lollipop chart of 40 subreddits' raw scores minus the 0.661 median. Values span about -0.07 (r/Libertarian, well below the rest) to +0.067 (r/movies).](./ranking.png)
 
 *Raw score relative to the median (0.661) for all 40 subreddits.*
 
@@ -91,7 +93,7 @@ Political polarization differed very little between r/movies and r/Libertarian (
 
 After applying the weights, the difference in topic narrowness accounted for 0.078 of the 0.137 difference in raw scores, while political lean concentration accounted for another 0.044.
 
-![Bar chart comparing r/movies and r/Libertarian on topic narrowness, political polarization, dominant lean share and sentiment polarization.](./movies-vs-libertarian.png)
+![Grouped bar chart of four metrics (0–1) for r/movies (0.728) vs r/Libertarian (0.591). Topic narrowness (~0.61 vs 0.35) and lean share (~0.67 vs 0.49) differ most; polarization is close.](./movies-vs-libertarian.png)
 
 *The four metrics for the highest- and lowest-ranked subreddits.*
 

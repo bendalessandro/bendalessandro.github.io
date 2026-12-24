@@ -8,7 +8,7 @@ tools: [R, FactoMineR, factoextra, Python, Excel, Principal component analysis, 
 status: complete
 tags: [math-modeling, data-analysis, climate]
 category: math-modeling
-featured: false
+cover: ./q1-indoor-temperature-24h.png
 draft: true
 ---
 
@@ -50,7 +50,7 @@ The hardest parts were the missing information and the 14-hour time limit. We sp
 
 For a one-story, 88 m² house with 75% of the roof in the shade, the predicted indoor temperature lagged behind the outdoor temperature by about an hour and a half.
 
-![Outdoor temperature peaks at 2–3 p.m. Both indoor temperature curves peak at 4 p.m., with the dashed orange curve slightly above the blue curve.](./q1-indoor-temperature-24h.png)
+![Line chart of temperature (°C) over hours 0–23. Outside peaks near 39 °C at hours 14–15; both indoor curves lag to hour 16, with the solar-modified dashed line peaking just above the blue curve.](./q1-indoor-temperature-24h.png)
 
 *Predicted indoor temperatures for a different home, with and without the effects of solar radiation.*
 

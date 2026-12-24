@@ -8,7 +8,7 @@ tools: [Python, NumPy, pandas, scikit-learn, Matplotlib, LaTeX, Monte Carlo simu
 status: complete
 tags: [math-modeling, simulation, python]
 category: math-modeling
-featured: false
+cover: ./disposable-income-distribution.png
 draft: true
 ---
 

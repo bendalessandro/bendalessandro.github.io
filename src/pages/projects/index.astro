@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectImage from '../../components/ProjectImage.astro';
 import { getProjects, statusLabel, categoryLabel, categoryOrder, formatMonth } from '../../lib/projects';
 
 const projects = await getProjects();
@@ -8,17 +9,17 @@ const projects = await getProjects();
 const categories = categoryOrder.filter((c) => projects.some((p) => p.data.category === c));
 // Styled like the header nav: quiet text, underlined when selected.
 const filterClass =
-	'cursor-pointer underline-offset-4 opacity-60 hover:underline hover:opacity-100 aria-pressed:underline aria-pressed:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-4';
+	'cursor-pointer py-2 text-left text-muted underline-offset-4 hover:text-accent hover:underline aria-pressed:text-accent aria-pressed:underline';
 ---
 
 <BaseLayout title="Projects · Ben D'Alessandro" description="Projects by Ben D'Alessandro.">
-	<main class="mx-auto w-full max-w-2xl flex-1 px-6 py-12 sm:py-16">
-		<h1 class="text-3xl font-semibold tracking-tight sm:text-4xl">Projects</h1>
+	<main class="w-full max-w-[90rem] flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
+		<h1 class="text-5xl font-bold tracking-tighter sm:text-7xl">Projects</h1>
 
 		{
 			categories.length > 1 && (
 				// Hidden until the script runs; without JavaScript the full list still shows.
-				<div id="project-filter" hidden role="group" aria-label="Filter projects by section" class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+				<div id="project-filter" hidden role="group" aria-label="Filter projects by section" class="mt-4 flex flex-wrap gap-x-6 max-[26rem]:grid max-[26rem]:grid-cols-2">
 					<button type="button" data-filter="all" aria-pressed="true" class={filterClass}>
 						All
 					</button>
@@ -33,20 +34,35 @@ const filterClass =
 
 		{
 			projects.length === 0 ? (
-				<p class="mt-6 text-lg leading-relaxed opacity-75">Project write-ups are on the way.</p>
+				<p class="mt-6 text-lg leading-relaxed text-muted">Project write-ups are on the way.</p>
 			) : (
-				<ul class="mt-10 space-y-10">
-					{projects.map((p) => (
-						<li data-category={p.data.category}>
-							<a href={`/projects/${p.id}/`} class="group block">
-								<h2 class="text-xl font-semibold underline decoration-transparent underline-offset-4 group-hover:decoration-current">
-									{p.data.title}
-									{p.data.draft && <span class="ml-2 align-middle text-xs font-normal uppercase tracking-wide opacity-60">Draft</span>}
+				<ul class="mt-10 border-b border-muted/30">
+					{projects.map(({ id, data }, i) => (
+						<li data-category={data.category} class="border-t border-muted/30">
+							{/* Phones: small image beside the title. Tablets: beside all the text. Desktop: text, details, image. */}
+							<a
+								href={`/projects/${id}/`}
+								class="group grid grid-cols-[minmax(0,1fr)_7rem] gap-x-5 gap-y-2 py-7 sm:grid-cols-[minmax(0,1fr)_12rem] sm:grid-rows-[auto_auto_1fr] sm:gap-x-10 lg:grid-cols-[minmax(0,1fr)_14rem_14rem] lg:grid-rows-[auto_1fr]"
+							>
+								<h2 class="text-xl font-semibold tracking-tight underline-offset-4 group-hover:text-accent group-hover:underline sm:text-2xl">
+									{data.title}
+									{data.draft && <span class="ml-2 text-sm font-normal tracking-normal text-muted">Draft</span>}
 								</h2>
-								<p class="mt-2 leading-relaxed opacity-75">{p.data.summary}</p>
-								<p class="mt-2 text-sm opacity-60">
-									{categoryLabel[p.data.category]} · {p.data.when ?? formatMonth(p.data.date)} · {statusLabel[p.data.status]}
+								<p class="col-span-full max-w-prose leading-relaxed sm:col-span-1 sm:col-start-1 sm:text-lg">{data.summary}</p>
+								<p class="col-span-full flex flex-wrap content-start gap-x-4 gap-y-1 text-sm text-muted sm:col-span-1 sm:gap-x-6 sm:text-base sm:col-start-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex-col lg:flex-nowrap lg:pt-1">
+									<span>{categoryLabel[data.category]}</span>
+									<span>{data.when ?? formatMonth(data.date)}</span>
+									<span>{statusLabel[data.status]}</span>
 								</p>
+								{data.cover && (
+									<ProjectImage
+										src={data.cover}
+										background={data.coverBackground}
+										sizes="(width >= 64rem) 14rem, (width >= 40rem) 12rem, 7rem"
+										eager={i < 3}
+										class="col-start-2 row-start-1 aspect-3/2 self-start sm:row-end-4 lg:col-start-3 lg:row-end-3"
+									/>
+								)}
 							</a>
 						</li>
 					))}

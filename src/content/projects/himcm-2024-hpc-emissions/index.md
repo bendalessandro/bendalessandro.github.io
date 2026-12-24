@@ -8,7 +8,7 @@ tools: [Google Sheets, Desmos, Power-law fit, Linear and polynomial regression, 
 status: complete
 tags: [math-modeling, data-analysis, energy]
 category: math-modeling
-featured: false
+cover: ./top500-cores-vs-rank.png
 draft: true
 ---
 
@@ -26,7 +26,7 @@ The TOP500 list ranks supercomputers by how quickly they perform a given set of 
 
 I fit a power law to the June 2024 TOP500 data to estimate the number of cores in a computer given its rank. As the rank increases, the estimated core count approaches zero. I then extrapolated the curve until the estimated core count reached 1,000 and summed the estimated core counts up to that rank.
 
-![Scatter plot of processor cores on a logarithmic scale against TOP500 rank. The fitted curve drops steeply at first and levels off near 50,000 cores at rank 500.](./top500-cores-vs-rank.png)
+![Scatter plot of processor cores (log scale) vs. June 2024 TOP500 rank. The fitted curve, 4.3 million times rank to the -0.73 power, drops steeply and levels off just under 50,000 cores at rank 500.](./top500-cores-vs-rank.png)
 
 *Processor core count by TOP500 rank and the power law I fit to the data.*
 
@@ -34,7 +34,7 @@ I fit a power law to the June 2024 TOP500 data to estimate the number of cores i
 
 For the computers on the TOP500 list that reported power consumption, we plotted power consumption against the number of cores. We used linear regression to estimate power consumption from the global core count.
 
-![Scatter plot of power in megawatts against millions of processor cores. The fitted line increases by about 3 megawatts per million cores.](./top500-power-vs-cores.png)
+![Scatter plot of power (MW) vs. millions of cores. Most points cluster below 2 million cores; the fit (power in kW = 0.00295 × cores + 898) rises about 3 MW per million cores.](./top500-power-vs-cores.png)
 
 *Power consumption by core count for the supercomputers that reported both.*
 

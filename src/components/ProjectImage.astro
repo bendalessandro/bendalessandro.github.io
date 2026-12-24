@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	src: ImageMetadata;
+	sizes: string;
+	background?: string;
+	eager?: boolean;
+	class?: string;
+}
+
+const { src, sizes, background, eager = false, class: className } = Astro.props;
+// Photos (JPG) are cropped to fill the frame. Charts and CAD (PNG) are shown whole with a margin,
+// and "multiply" blends their white background into the frame (white, or pale teal in dark mode).
+const fit = src.format === 'png' ? 'object-contain p-[4%] mix-blend-multiply' : 'object-cover';
+---
+
+<!-- Decorative: the project title is always next to it. -->
+<div class:list={['isolate overflow-hidden rounded-lg border border-muted/30 bg-figure', className]}>
+	<Image src={src} alt="" widths={[480, 800, 1200, 1800].filter((w) => w < src.width).concat(src.width)} sizes={sizes} loading={eager ? 'eager' : 'lazy'} class:list={['size-full', fit]} style={background && `background: ${background}`} />
+</div>

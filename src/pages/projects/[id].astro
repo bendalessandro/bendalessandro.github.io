@@ -1,6 +1,5 @@
 ---
 import { render } from 'astro:content';
-import { Image } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getProjects, statusLabel, formatMonth, type Project } from '../../lib/projects';
 
@@ -11,54 +10,88 @@ export async function getStaticPaths() {
 
 const { project } = Astro.props as { project: Project };
 const { data } = project;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 
+// Unfinished projects have a Results heading but nothing to jump to yet.
+const hasResults = data.status !== 'in-progress' && headings.some((h) => h.slug === 'results');
+
+// Which images in the write-up are charts or diagrams, not photos (JPG). By position, for the script below.
+const plots = [...(project.body ?? '').matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)]
+	.flatMap(([, src], i) => (/\.(png|svg)$/.test(src) ? [i] : []));
+
+// Short facts share a row on phones.
 const facts = [
-	['Role', data.role],
-	['Team', data.team],
-	['When', data.when ?? formatMonth(data.date)],
-	['Status', statusLabel[data.status]],
-	['Tools', data.tools.join(', ')],
-].filter(([, value]) => value) as [string, string][];
+	{ label: 'Team', value: data.team },
+	{ label: 'When', value: data.when ?? formatMonth(data.date), short: true },
+	{ label: 'Status', value: statusLabel[data.status], short: true },
+	{ label: 'Tools', value: data.tools.join(', ') },
+].filter(({ value }) => value);
 ---
 
 <BaseLayout title={`${data.title} · Ben D'Alessandro`} description={data.summary}>
-	<main class="mx-auto w-full max-w-2xl flex-1 px-6 py-12 sm:py-16">
-		<a href="/projects/" class="text-sm opacity-60 hover:opacity-100">← All projects</a>
+	<main class="w-full max-w-[90rem] flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
+		<div class="flex gap-x-6">
+			<a href="/projects/" class="text-accent underline-offset-4 hover:underline">← All projects</a>
+			{hasResults && <a href="#results" class="text-accent underline underline-offset-4 hover:decoration-2">Results ↓</a>}
+		</div>
 
-		<h1 class="mt-6 text-3xl font-semibold tracking-tight sm:text-4xl">
+		<h1 class="mt-6 max-w-5xl text-4xl leading-[1.05] font-bold tracking-tighter text-balance sm:text-6xl">
 			{data.title}
-			{data.draft && <span class="ml-2 align-middle text-sm font-normal uppercase tracking-wide opacity-60">Draft</span>}
+			{data.draft && <span class="ml-2 text-base font-normal tracking-normal text-muted">Draft</span>}
 		</h1>
-		<p class="mt-3 text-lg leading-relaxed opacity-75">{data.summary}</p>
+		<p class="mt-5 max-w-3xl text-xl leading-relaxed text-muted">{data.summary}</p>
 
-		{data.cover && <Image src={data.cover} alt="" class="mt-8 w-full shadow-(--image-shadow)" />}
+		<div class="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-[15rem_minmax(0,44rem)]">
+			<dl class="grid grid-cols-2 content-start gap-x-8 gap-y-4 lg:grid-cols-1">
+				<div class="col-span-full">
+					<dt class="text-muted">Role</dt>
+					<dd>{data.role}</dd>
+				</div>
+				{
+					data.links.length > 0 && (
+						<div class="col-span-full">
+							<dt class="text-muted">Links</dt>
+							<dd class="flex flex-wrap gap-x-4">
+								{data.links.map((link) => (
+									<a href={link.href} class="text-accent underline underline-offset-4">{link.label}</a>
+								))}
+							</dd>
+						</div>
+					)
+				}
+				{
+					facts.map(({ label, value, short }) => (
+						<div class:list={[!short && 'col-span-full']}>
+							<dt class="text-muted">{label}</dt>
+							<dd>{value}</dd>
+						</div>
+					))
+				}
+			</dl>
 
-		<dl class="mt-8 grid grid-cols-[auto_1fr] gap-x-6 gap-y-2 border-y border-current/15 py-5 text-sm">
-			{
-				facts.map(([label, value]) => (
-					<>
-						<dt class="opacity-60">{label}</dt>
-						<dd>{value}</dd>
-					</>
-				))
-			}
-			{
-				data.links.length > 0 && (
-					<>
-						<dt class="opacity-60">Links</dt>
-						<dd class="flex flex-wrap gap-x-4">
-							{data.links.map((link) => (
-								<a href={link.href} class="underline underline-offset-4">{link.label}</a>
-							))}
-						</dd>
-					</>
-				)
-			}
-		</dl>
-
-		<article class="writeup mt-10">
-			<Content />
-		</article>
+			<div class="min-w-0">
+				<article class="writeup text-lg" data-plots={JSON.stringify(plots)}>
+					<Content />
+				</article>
+				<p class="mt-14 border-t border-muted/30 pt-6">
+					<a href="/projects/" class="text-accent underline-offset-4 hover:underline">← All projects</a>
+				</p>
+			</div>
+		</div>
 	</main>
 </BaseLayout>
+
+<script>
+	// Link each image to its full-size file, so dense charts and posters can be read on a phone.
+	const article = document.querySelector<HTMLElement>('.writeup')!;
+	const plots = new Set<number>(JSON.parse(article.dataset.plots!));
+
+	article.querySelectorAll('img').forEach((img, i) => {
+		const link = document.createElement('a');
+		link.href = img.src;
+		link.className = plots.has(i) ? 'zoom plot' : 'zoom';
+		link.setAttribute('aria-label', `Open full size: ${img.alt}`);
+		img.replaceWith(link);
+		link.append(img);
+	});
+</script>

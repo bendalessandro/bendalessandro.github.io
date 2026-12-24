@@ -22,8 +22,12 @@ const projects = defineCollection({
 			category: z.enum(['engineering', 'research', 'math-modeling']),
 			tags: z.array(z.string()).default([]),
 			links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+			// Thumbnail on the home page and project list.
 			cover: image().optional(),
-			featured: z.boolean().default(false),
+			// The cover's own background color, when it isn't white, so its frame matches.
+			coverBackground: z.string().optional(),
+			// Position on the home page (1 = first). Leave out to keep the project off it.
+			featured: z.number().int().positive().optional(),
 			// Drafts show in `npm run dev` but are left out of the production build.
 			draft: z.boolean().default(false),
 		}),

@@ -9,7 +9,8 @@ tools: [Python, Raspberry Pi 4B, XM125 60 GHz radar, Raspberry Pi Camera, Swift 
 status: complete
 tags: [engineering-design, embedded, sensors, prototyping]
 category: engineering
-featured: false
+cover: ./display-running-alert-with-sensor.jpg
+featured: 1
 draft: true
 ---
 
@@ -21,9 +22,13 @@ A telehandler is a forklift with an extendable arm (the boom). When raised, the 
 
 We used radar to detect obstacles in these two areas and cameras to give the operator a live view of each. In our tests, the radar reliably detected people up to 4 m away, a third of our target distance.
 
-![Project poster titled “Increasing Forklift Operator Situational Awareness,” covering the goal, constraints, design solution, test results and future work.](./poster.jpg)
+![Poster titled “Increasing Forklift Operator Situational Awareness” with photos, CAD models and a testing table covering drop, IPX4, 4 m person range and 2 h 15 min runtime results.](./poster.jpg)
 
 *Our final project poster.*
+
+![Ben D'Alessandro (far left) and three teammates beside their poster and a table displaying the orange mounts and screen reading CAUTION 5' 6".](./team-at-design-showcase.jpg)
+
+*Our team at the design showcase.*
 
 ## Approach
 
@@ -55,8 +60,8 @@ We designed separate mounts for the rear and the right side of the telehandler, 
 
 <div class="photo-pair" style="--a: 1.333; --b: 0.75">
 
-![Orange mounting plate attached to the rear of a green telehandler with two bolts.](./rear-mount-installed-on-telehandler.jpg)
-![Orange mount above the tire on the boom side of the telehandler.](./boom-side-mount-on-telehandler.jpg)
+![Orange trapezoidal mounting plate bolted to the black rear panel of a telehandler with two hex bolts, featuring a raised circular socket for the sensor module.](./rear-mount-installed-on-telehandler.jpg)
+![Orange mount with a cylindrical front housing strapped with webbing to the black frame above a telehandler tire, directly below the green boom.](./boom-side-mount-on-telehandler.jpg)
 
 *The rear mount (left) and the side mount below the boom (right).*
 
@@ -70,8 +75,8 @@ I wired the sensors to a Raspberry Pi 4B and connected the Pi to a battery pack.
 
 <div class="photo-pair" style="--a: 0.75; --b: 0.9">
 
-![Raspberry Pi with a white ribbon cable running over the edge of a cardboard support and wires leading to a blue circuit board.](./early-cardboard-prototype-pi-wiring.jpg)
-![Raspberry Pi in an open black case connected to the power bank by a short black cable and to the sensor module by wires and a ribbon cable.](./raspberry-pi-and-power-bank.jpg)
+![Top-down view of a Raspberry Pi 4B in an open black case on a workbench, with a white camera ribbon cable bent over corrugated cardboard and jumper wires to a small blue circuit board.](./early-cardboard-prototype-pi-wiring.jpg)
+![Raspberry Pi 4B in an open black case stacked on a black power bank with a looped USB-C cable, linked by a white ribbon cable and jumper wires to the taped sensor enclosure on the right.](./raspberry-pi-and-power-bank.jpg)
 
 *The wiring in an early cardboard prototype (left) and the Raspberry Pi, power bank and sensor module (right).*
 
@@ -84,7 +89,7 @@ A switch on the display changes which camera feed is shown. When the radar detec
 <div class="photo-pair" style="--a: 1.455; --b: 0.75">
 
 ![Front of the sensor module with the camera at the upper left and the red radar board at the lower right.](./sensor-module-front.jpg)
-![Display reading “STOP TOO CLOSE” and 105 cm next to a connected sensor module.](./display-running-alert-with-sensor.jpg)
+![Orange hooded display housing outdoors showing STOP TOO CLOSE, 3' 5" and 105 cm below a camera preview, wired to a sensor module with a green rain cover on the orange rear mount.](./display-running-alert-with-sensor.jpg)
 
 *The camera and radar in a sensor module (left) and the display warning of an obstacle 3 ft 5 in away (right).*
 
@@ -108,7 +113,7 @@ While our target was a 2 ft drop, we dropped the screen housing and both mounts 
 
 The screen housing passed. The rear mount also passed, though one corner broke during drop testing.
 
-![Orange rear mount with a broken corner at the right end of the mounting plate.](./mount-corner-damage-after-drop-test.jpg)
+![Orange rear mount standing on two hex bolts on concrete, holding the clear sensor box and green rain cover on top; its right corner is cracked open, exposing the orange 3D-printed infill.](./mount-corner-damage-after-drop-test.jpg)
 
 *The broken corner of the rear mount after drop testing.*
 

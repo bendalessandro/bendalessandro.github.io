@@ -8,6 +8,12 @@ export async function getProjects(): Promise<Project[]> {
 	return projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
+/** Projects with a `featured` position, in that order. For the home page. */
+export async function getFeatured(): Promise<Project[]> {
+	const projects = (await getProjects()).filter(({ data }) => data.featured);
+	return projects.sort((a, b) => a.data.featured! - b.data.featured!);
+}
+
 export const statusLabel: Record<Project['data']['status'], string> = {
 	'in-progress': 'In progress',
 	complete: 'Complete',

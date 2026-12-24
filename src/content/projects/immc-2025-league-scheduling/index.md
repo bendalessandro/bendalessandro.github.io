@@ -8,7 +8,7 @@ tools: [Python, simanneal, Simulated annealing, Excel]
 status: complete
 tags: [math-modeling, optimization, python]
 category: math-modeling
-featured: false
+cover: ./schedule-cost-vs-steps.png
 draft: true
 ---
 
@@ -55,7 +55,7 @@ The hardest part was deciding what makes a schedule fair and expressing that as 
 
 After 100,000 steps, the cost fell from 23,308 for one randomly generated schedule to 9,775, a 58% decrease.
 
-![Line chart showing schedule cost falling from 23,308 to 9,775, with most of the decrease in the first 1,000 steps.](./schedule-cost-vs-steps.png)
+![Line chart of schedule cost across 0, 100, 1,000, 10,000, and 100,000 steps. Cost drops steeply from 23,308 to about 12,000 by 1,000 steps, then flattens to 9,775 at 100,000 steps.](./schedule-cost-vs-steps.png)
 
 *Schedule cost at five step counts. After 100 steps, each successive point represents ten times as many steps.*
 
