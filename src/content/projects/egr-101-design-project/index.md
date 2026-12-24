@@ -2,6 +2,7 @@
 title: Increasing Forklift Operator Situational Awareness
 summary: A portable radar-and-camera system that warns telehandler operators about people and obstacles in their blind spots on construction sites, designed for Skanska.
 date: 2026-09-17
+when: Sep – Dec 2026
 role: "Electronics and software lead: radar, camera, in-cab display, wiring and power"
 team: Team of 4 (EGR 101, Fall 2026)
 tools: [Python, Raspberry Pi 4B, XM125 60 GHz radar, Raspberry Pi Camera, Swift (UWB prototype), Onshape, 3D printing]

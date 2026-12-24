@@ -45,7 +45,7 @@ const filterClass =
 								</h2>
 								<p class="mt-2 leading-relaxed opacity-75">{p.data.summary}</p>
 								<p class="mt-2 text-sm opacity-60">
-									{categoryLabel[p.data.category]} · {formatMonth(p.data.date)} · {statusLabel[p.data.status]}
+									{categoryLabel[p.data.category]} · {p.data.when ?? formatMonth(p.data.date)} · {statusLabel[p.data.status]}
 								</p>
 							</a>
 						</li>

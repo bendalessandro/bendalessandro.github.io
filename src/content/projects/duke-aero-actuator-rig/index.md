@@ -2,6 +2,7 @@
 title: Guided-Recovery Actuator Modeling Rig
 summary: A test rig designed to measure how a servo pulls in and releases a parachute’s brake line under varying tension for Duke Aero’s guided recovery simulation.
 date: 2026-11-01
+when: Nov 2026 – present
 role: "Project lead: actuator model, test procedure, rig CAD, Arduino and electronics"
 team: Duke Aero recovery
 tools: [Arduino, magnetic angle sensor, load cell, Onshape, 3D printing]

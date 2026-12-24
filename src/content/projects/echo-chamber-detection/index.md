@@ -2,6 +2,7 @@
 title: Detecting Echo Chambers on Reddit
 summary: An NLP pipeline that scores 40 Reddit communities for echo-chamber behavior using topic modeling and BERT classifiers.
 date: 2026-05-28
+when: Summer 2025 – May 2026
 role: Solo researcher, with a faculty advisor
 team: Solo
 tools: [Python, pandas, scikit-learn (LDA), Hugging Face Transformers, BERT, NLTK, ConvoKit]

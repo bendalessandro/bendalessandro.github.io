@@ -2,6 +2,7 @@
 title: Guided-Recovery Power Distribution Board
 summary: I designed the power distribution board and drew the KiCad schematic for Duke Aero’s guided recovery flight computer.
 date: 2026-09-21
+when: Sep 2026 – present
 role: "Design and schematic owner: requirements, power architecture, part selection, schematic and interlink pinout"
 team: Duke Aero avionics (guided recovery)
 tools: [KiCad, kicad-cli, Git/GitLab]

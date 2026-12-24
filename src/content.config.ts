@@ -10,7 +10,10 @@ const projects = defineCollection({
 		z.object({
 			title: z.string(),
 			summary: z.string(),
+			// Used for sorting, and shown as a month unless `when` is set.
 			date: z.coerce.date(),
+			// Optional display text for longer projects, e.g. "Sep 2026 – present".
+			when: z.string().optional(),
 			role: z.string(),
 			team: z.string().optional(),
 			tools: z.array(z.string()),
