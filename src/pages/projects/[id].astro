@@ -29,13 +29,14 @@ const facts = [
 ---
 
 <BaseLayout title={`${data.title} · Ben D'Alessandro`} description={data.summary}>
-	<main class="w-full max-w-[90rem] flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
+	<main class="w-full flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
 		<div class="flex gap-x-6">
 			<a href="/projects/" class="text-accent underline-offset-4 hover:underline">← All projects</a>
 			{hasResults && <a href="#results" class="text-accent underline underline-offset-4 hover:decoration-2">Results ↓</a>}
 		</div>
 
-		<h1 class="mt-6 max-w-5xl text-4xl leading-[1.05] font-bold tracking-tighter text-balance sm:text-6xl">
+		{/* Long titles are set smaller. */}
+		<h1 class:list={['mt-6 max-w-5xl leading-[1.05] font-bold tracking-tighter text-balance', data.title.length > 80 ? 'text-3xl sm:text-5xl' : 'text-4xl sm:text-6xl']}>
 			{data.title}
 			{data.draft && <span class="ml-2 text-base font-normal tracking-normal text-muted">Draft</span>}
 		</h1>
@@ -93,5 +94,16 @@ const facts = [
 		link.setAttribute('aria-label', `Open full size: ${img.alt}`);
 		img.replaceWith(link);
 		link.append(img);
+
+		// Say so under single images too; phones have no hover cursor. Hidden from screen readers, which get the link above.
+		const caption = link.parentElement?.nextElementSibling;
+		if (!link.closest('.photo-pair') && caption?.matches('p:has(> em:first-child)')) {
+			const open = document.createElement('a');
+			open.href = img.src;
+			open.textContent = 'Open full size';
+			open.tabIndex = -1;
+			open.ariaHidden = 'true';
+			caption.append(document.createElement('br'), open);
+		}
 	});
 </script>

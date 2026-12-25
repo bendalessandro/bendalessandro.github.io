@@ -6,10 +6,10 @@ const contacts = [{ label: 'Email', href: 'mailto:ben.dalessandro@duke.edu' }, .
 ---
 
 <BaseLayout title="Contact · Ben D'Alessandro" description="How to reach Ben D'Alessandro.">
-	<main class="w-full max-w-[90rem] flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
+	<main class="w-full flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
 		<h1 class="text-5xl font-bold tracking-tighter sm:text-7xl">Contact</h1>
 		<p class="mt-6 text-xl leading-snug sm:text-2xl">Email me, or find me on LinkedIn and GitHub.</p>
-		<ul class="mt-10 max-w-3xl border-b border-muted/30">
+		<ul class="mt-10 border-b border-muted/30">
 			{
 				contacts.map(({ label, href }) => (
 					<li class="border-t border-muted/30">

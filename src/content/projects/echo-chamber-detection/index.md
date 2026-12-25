@@ -1,5 +1,5 @@
 ---
-title: Detecting Echo Chambers on Reddit
+title: Which artificial intelligence and natural language processing techniques are effective at quantifying and identifying echo chambers on the internet?
 summary: An NLP pipeline that scores 40 Reddit communities for echo-chamber behavior using topic modeling and BERT classifiers.
 date: 2026-05-28
 when: Summer 2025 – May 2026
@@ -15,7 +15,6 @@ links:
 cover: ./ranking.png
 coverBackground: '#fafafa'
 featured: 2
-draft: true
 ---
 
 ## Background

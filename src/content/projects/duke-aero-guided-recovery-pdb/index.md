@@ -10,7 +10,6 @@ status: in-progress
 tags: [aerospace, embedded, pcb, hardware, power-electronics]
 category: engineering
 cover: ./power-board-3d-model.png
-draft: true
 ---
 
 ## Overview
@@ -55,7 +54,7 @@ I also specified how the boards would connect to one another. I documented these
 
 KiCad’s electrical rules check did not flag any errors in the completed schematic. However, a connection can satisfy these rules and still be incorrect for a given part.
 
-Before layout, I used an AI model to check the wiring pin by pin against each part’s datasheet. For this check, I used a netlist exported from KiCad, which identifies the pins that are electrically connected to one another. I also asked the model to repeat my calculations using the equations in the datasheets. The model then compared its results with my design notes, which it had not seen during the initial check.
+Before layout, the wiring was checked pin by pin against each part’s datasheet, using a netlist exported from KiCad, which identifies the pins that are electrically connected to one another. The calculations were also repeated using the equations in the datasheets, and the results were compared with my design notes.
 
 My teammates did the printed circuit board (PCB) layout, which determines the physical placement of the parts and the paths of the connections between them. My involvement in the layout was minimal.
 

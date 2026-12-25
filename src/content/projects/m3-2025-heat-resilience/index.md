@@ -9,7 +9,6 @@ status: complete
 tags: [math-modeling, data-analysis, climate]
 category: math-modeling
 cover: ./q1-indoor-temperature-24h.png
-draft: true
 ---
 
 ## Background

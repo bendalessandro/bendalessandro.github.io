@@ -21,7 +21,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
 						<a
 							href={href}
 							aria-current={isCurrent(href) ? 'page' : undefined}
-							class="underline-offset-4 hover:text-accent hover:underline aria-[current=page]:text-accent aria-[current=page]:underline"
+							class="underline-offset-4 hover:text-accent aria-[current=page]:text-accent aria-[current=page]:underline"
 						>
 							{label}
 						</a>

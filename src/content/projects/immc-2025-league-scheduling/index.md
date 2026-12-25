@@ -9,7 +9,7 @@ status: complete
 tags: [math-modeling, optimization, python]
 category: math-modeling
 cover: ./schedule-cost-vs-steps.png
-draft: true
+featured: 3
 ---
 
 ## Background

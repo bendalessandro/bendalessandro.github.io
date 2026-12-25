@@ -9,7 +9,6 @@ status: complete
 tags: [math-modeling, data-analysis, energy]
 category: math-modeling
 cover: ./top500-cores-vs-rank.png
-draft: true
 ---
 
 ## Background

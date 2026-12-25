@@ -9,7 +9,6 @@ status: complete
 tags: [math-modeling, simulation, python]
 category: math-modeling
 cover: ./hospital-floor-graph.png
-draft: true
 ---
 
 ## Background

@@ -9,7 +9,6 @@ status: complete
 tags: [math-modeling, simulation, python]
 category: math-modeling
 cover: ./disposable-income-distribution.png
-draft: true
 ---
 
 ## Background

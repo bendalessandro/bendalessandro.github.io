@@ -10,8 +10,6 @@ status: in-progress
 tags: [aerospace, testing, controls, embedded]
 category: engineering
 cover: ./rocket-servo-actuator-test-rig-cad.png
-featured: 3
-draft: true
 ---
 
 ## Overview

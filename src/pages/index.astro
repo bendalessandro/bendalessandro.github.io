@@ -17,7 +17,9 @@ const featured = await getFeatured();
 		<section class="flex min-h-[calc(100svh-8rem)] max-[28rem]:min-h-[calc(100svh-10.25rem)] flex-col justify-center py-12">
 			<h1 class="-ml-[0.04em] font-name text-5xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-7xl lg:text-8xl">Ben D'Alessandro</h1>
 			<div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-16 gap-y-4 text-xl sm:text-2xl">
-				<p class="leading-snug text-balance">First-year at Duke studying engineering and computer science.</p>
+				<p class="max-w-3xl leading-snug text-pretty">
+					First-year at Duke studying engineering and computer science. I design electronics and write software for physical devices. I also use code to analyze data and build mathematical models. Check out <a href="/projects/" class="whitespace-nowrap text-accent underline decoration-1 underline-offset-4 hover:decoration-2">my projects</a>, or <a href="/contact/" class="whitespace-nowrap text-accent underline decoration-1 underline-offset-4 hover:decoration-2">get in touch</a>.
+				</p>
 				<ul class="flex gap-x-8">
 					{
 						links.map(({ label, href }) => (
@@ -45,7 +47,7 @@ const featured = await getFeatured();
 								<a href={`/projects/${id}/`} class="group block sm:grid sm:grid-cols-[minmax(0,1fr)_14rem] sm:items-center sm:gap-x-10 lg:block">
 									{data.cover && <ProjectImage src={data.cover} background={data.coverBackground} sizes="(width >= 64rem) 31vw, (width >= 40rem) 14rem, 100vw" eager class="aspect-3/2 sm:col-start-2 sm:row-start-1 sm:self-start" />}
 									<div class="mt-4 sm:col-start-1 sm:row-start-1 sm:mt-0 lg:mt-4">
-									<h3 class="text-xl leading-snug font-semibold tracking-tight underline-offset-4 group-hover:text-accent group-hover:underline">
+									<h3 class="text-xl leading-snug text-balance font-semibold tracking-tight underline-offset-4 group-hover:text-accent group-hover:underline">
 										{data.title}
 									</h3>
 									</div>

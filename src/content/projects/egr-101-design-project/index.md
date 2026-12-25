@@ -11,7 +11,6 @@ tags: [engineering-design, embedded, sensors, prototyping]
 category: engineering
 cover: ./display-running-alert-with-sensor.jpg
 featured: 1
-draft: true
 ---
 
 ## Overview

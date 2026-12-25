@@ -1,19 +1,20 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectImage from '../../components/ProjectImage.astro';
-import { getProjects, statusLabel, categoryLabel, categoryOrder, formatMonth } from '../../lib/projects';
+import { getProjects, getFeatured, statusLabel, categoryLabel, categoryOrder, formatMonth } from '../../lib/projects';
 
-const projects = await getProjects();
+// Featured first, in home page order; the rest newest first.
+const projects = [...(await getFeatured()), ...(await getProjects()).filter((p) => !p.data.featured)];
 
 // Only offer filters for sections that have projects, and only if there's more than one.
 const categories = categoryOrder.filter((c) => projects.some((p) => p.data.category === c));
 // Styled like the header nav: quiet text, underlined when selected.
 const filterClass =
-	'cursor-pointer py-2 text-left text-muted underline-offset-4 hover:text-accent hover:underline aria-pressed:text-accent aria-pressed:underline';
+	'cursor-pointer py-2 text-left text-muted underline-offset-4 hover:text-accent aria-pressed:text-accent aria-pressed:underline';
 ---
 
 <BaseLayout title="Projects · Ben D'Alessandro" description="Projects by Ben D'Alessandro.">
-	<main class="w-full max-w-[90rem] flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
+	<main class="w-full flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
 		<h1 class="text-5xl font-bold tracking-tighter sm:text-7xl">Projects</h1>
 
 		{
@@ -44,12 +45,13 @@ const filterClass =
 								href={`/projects/${id}/`}
 								class="group grid grid-cols-[minmax(0,1fr)_7rem] gap-x-5 gap-y-2 py-7 sm:grid-cols-[minmax(0,1fr)_12rem] sm:grid-rows-[auto_auto_1fr] sm:gap-x-10 lg:grid-cols-[minmax(0,1fr)_14rem_14rem] lg:grid-rows-[auto_1fr]"
 							>
-								<h2 class="text-xl font-semibold tracking-tight underline-offset-4 group-hover:text-accent group-hover:underline sm:text-2xl">
+								<h2 class="text-xl font-semibold tracking-tight text-balance underline-offset-4 group-hover:text-accent group-hover:underline sm:text-2xl">
 									{data.title}
 									{data.draft && <span class="ml-2 text-sm font-normal tracking-normal text-muted">Draft</span>}
 								</h2>
 								<p class="col-span-full max-w-prose leading-relaxed sm:col-span-1 sm:col-start-1 sm:text-lg">{data.summary}</p>
 								<p class="col-span-full flex flex-wrap content-start gap-x-4 gap-y-1 text-sm text-muted sm:col-span-1 sm:gap-x-6 sm:text-base sm:col-start-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex-col lg:flex-nowrap lg:pt-1">
+									{data.featured && <span class="text-accent">Featured</span>}
 									<span>{categoryLabel[data.category]}</span>
 									<span>{data.when ?? formatMonth(data.date)}</span>
 									<span>{statusLabel[data.status]}</span>
