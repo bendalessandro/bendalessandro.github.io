@@ -1,14 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectImage from '../components/ProjectImage.astro';
+import { links } from '../lib/links';
 import { getFeatured } from '../lib/projects';
 
 const featured = await getFeatured();
-
-const links = [
-	{ label: 'GitHub', href: 'https://github.com/bendalessandro' },
-	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/ben-dalessandro' },
-];
 ---
 
 <BaseLayout
@@ -17,8 +13,8 @@ const links = [
 >
 	<!-- Full-width page: uses the same side padding as the header, no centered column. -->
 	<main class="flex w-full flex-1 flex-col px-6 sm:px-10 lg:px-16">
-		<!-- Fills the first screen down to the "Selected projects" row, so no image is cut off. 8rem = header + that row + its gap. -->
-		<section class="flex min-h-[calc(100svh-8rem)] flex-col justify-center py-12">
+		<!-- Fills the first screen down to the "Selected projects" row, so no image is cut off. 8rem = header + that row + its gap (the header is taller on narrow phones). -->
+		<section class="flex min-h-[calc(100svh-8rem)] max-[28rem]:min-h-[calc(100svh-10.25rem)] flex-col justify-center py-12">
 			<h1 class="-ml-[0.04em] font-name text-5xl leading-[0.95] font-bold tracking-[-0.04em] sm:text-7xl lg:text-8xl">Ben D'Alessandro</h1>
 			<div class="mt-6 flex flex-wrap items-baseline justify-between gap-x-16 gap-y-4 text-xl sm:text-2xl">
 				<p class="leading-snug text-balance">First-year at Duke studying engineering and computer science.</p>

@@ -3,15 +3,17 @@
 const nav = [
 	{ label: 'About', href: '/' },
 	{ label: 'Projects', href: '/projects/' },
+	{ label: 'Contact', href: '/contact/' },
 ];
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.slice(0, -1)));
 ---
 
-<header class="flex w-full items-center justify-between gap-6 px-6 py-6 sm:px-10 lg:px-16">
+<!-- Narrow phones: the name sits above the links, since they don't fit on one line. -->
+<header class="flex w-full items-center justify-between gap-6 px-6 py-6 max-[28rem]:flex-col max-[28rem]:items-start max-[28rem]:gap-3 sm:px-10 lg:px-16">
 	<a href="/" class="font-semibold tracking-tight">Ben D'Alessandro</a>
-	<nav aria-label="Main" class="flex items-center gap-5">
+	<nav aria-label="Main" class="flex items-center gap-5 max-[28rem]:w-full max-[28rem]:justify-between">
 		<ul class="flex gap-5">
 			{
 				nav.map(({ label, href }) => (
