@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectImage from '../../components/ProjectImage.astro';
+import { getProjects, getFeatured, statusLabel, categoryLabel, categoryOrder, formatMonth } from '../../lib/projects';
+
+// Featured first, in home page order; the rest newest first.
+const projects = [...(await getFeatured()), ...(await getProjects()).filter((p) => !p.data.featured)];
+
+// Only offer filters for sections that have projects, and only if there's more than one.
+const categories = categoryOrder.filter((c) => projects.some((p) => p.data.category === c));
+// Styled like the header nav: quiet text, underlined when selected.
+const filterClass =
+	'cursor-pointer py-2 text-left text-muted underline-offset-4 hover:text-accent aria-pressed:text-accent aria-pressed:underline';
+---
+
+<BaseLayout title="Projects · Ben D'Alessandro" description="Projects by Ben D'Alessandro.">
+	<main class="w-full flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
+		<h1 class="text-5xl font-bold tracking-tighter sm:text-7xl">Projects</h1>
+
+		{
+			categories.length > 1 && (
+				// Hidden until the script runs; without JavaScript the full list still shows.
+				<div id="project-filter" hidden role="group" aria-label="Filter projects by section" class="mt-4 flex flex-wrap gap-x-6 max-[26rem]:grid max-[26rem]:grid-cols-2">
+					<button type="button" data-filter="all" aria-pressed="true" class={filterClass}>
+						All
+					</button>
+					{categories.map((c) => (
+						<button type="button" data-filter={c} aria-pressed="false" class={filterClass}>
+							{categoryLabel[c]}
+						</button>
+					))}
+				</div>
+			)
+		}
+
+		{
+			projects.length === 0 ? (
+				<p class="mt-6 text-lg leading-relaxed text-muted">Project write-ups are on the way.</p>
+			) : (
+				<ul class="mt-10 border-b border-muted/30">
+					{projects.map(({ id, data }, i) => (
+						<li data-category={data.category} class="border-t border-muted/30">
+							{/* Phones: small image beside the title. Tablets: beside all the text. Desktop: text, details, image. */}
+							<a
+								href={`/projects/${id}/`}
+								class="group grid grid-cols-[minmax(0,1fr)_7rem] gap-x-5 gap-y-2 py-7 sm:grid-cols-[minmax(0,1fr)_12rem] sm:grid-rows-[auto_auto_1fr] sm:gap-x-10 lg:grid-cols-[minmax(0,1fr)_14rem_14rem] lg:grid-rows-[auto_1fr]"
+							>
+								<h2 class="text-xl font-semibold tracking-tight text-balance underline-offset-4 group-hover:text-accent group-hover:underline sm:text-2xl">
+									{data.title}
+									{data.draft && <span class="ml-2 text-sm font-normal tracking-normal text-muted">Draft</span>}
+								</h2>
+								<p class="col-span-full max-w-prose leading-relaxed sm:col-span-1 sm:col-start-1 sm:text-lg">{data.summary}</p>
+								<p class="col-span-full flex flex-wrap content-start gap-x-4 gap-y-1 text-sm text-muted sm:col-span-1 sm:gap-x-6 sm:text-base sm:col-start-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:flex-col lg:flex-nowrap lg:pt-1">
+									{data.featured && <span class="text-accent">Featured</span>}
+									<span>{categoryLabel[data.category]}</span>
+									<span>{data.when ?? formatMonth(data.date)}</span>
+									<span>{statusLabel[data.status]}</span>
+								</p>
+								{data.cover && (
+									<ProjectImage
+										src={data.cover}
+										background={data.coverBackground}
+										sizes="(width >= 64rem) 14rem, (width >= 40rem) 12rem, 7rem"
+										eager={i < 3}
+										class="col-start-2 row-start-1 aspect-3/2 self-start sm:row-end-4 lg:col-start-3 lg:row-end-3"
+									/>
+								)}
+							</a>
+						</li>
+					))}
+				</ul>
+			)
+		}
+	</main>
+</BaseLayout>
+
+<script>
+	const bar = document.getElementById('project-filter');
+
+	if (bar) {
+		const buttons = [...bar.querySelectorAll<HTMLButtonElement>('button[data-filter]')];
+		const items = [...document.querySelectorAll<HTMLElement>('li[data-category]')];
+		const valid = new Set(buttons.map((b) => b.dataset.filter));
+
+		const apply = (filter: string) => {
+			for (const b of buttons) b.setAttribute('aria-pressed', String(b.dataset.filter === filter));
+			for (const li of items) li.hidden = filter !== 'all' && li.dataset.category !== filter;
+
+			// Keep the choice in the URL (?section=research) so it survives reloads and can be shared.
+			const url = new URL(location.href);
+			if (filter === 'all') url.searchParams.delete('section');
+			else url.searchParams.set('section', filter);
+			history.replaceState(null, '', url);
+		};
+
+		bar.addEventListener('click', (event) => {
+			const button = (event.target as HTMLElement).closest<HTMLButtonElement>('button[data-filter]');
+			if (button?.dataset.filter) apply(button.dataset.filter);
+		});
+
+		const initial = new URL(location.href).searchParams.get('section');
+		apply(initial && valid.has(initial) ? initial : 'all');
+		bar.hidden = false;
+	}
+</script>

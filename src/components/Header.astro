@@ -1,0 +1,85 @@
+---
+// "About" is the home page; there is no separate /about page.
+const nav = [
+	{ label: 'About', href: '/' },
+	{ label: 'Projects', href: '/projects/' },
+	{ label: 'Contact', href: '/contact/' },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href.slice(0, -1)));
+---
+
+<!-- Narrow phones: the name sits above the links, since they don't fit on one line. -->
+<header class="flex w-full items-center justify-between gap-6 px-6 py-6 max-[28rem]:flex-col max-[28rem]:items-start max-[28rem]:gap-3 sm:px-10 lg:px-16">
+	<a href="/" class="font-semibold tracking-tight">Ben D'Alessandro</a>
+	<nav aria-label="Main" class="flex items-center gap-5 max-[28rem]:w-full max-[28rem]:justify-between">
+		<ul class="flex gap-5">
+			{
+				nav.map(({ label, href }) => (
+					<li>
+						<a
+							href={href}
+							aria-current={isCurrent(href) ? 'page' : undefined}
+							class="underline-offset-4 hover:text-accent aria-[current=page]:text-accent aria-[current=page]:underline"
+						>
+							{label}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+
+		<!-- Hidden until the script runs, so it never shows as a dead button without JavaScript. -->
+		<button
+			type="button"
+			id="theme-toggle"
+			hidden
+			aria-label="Switch to dark mode"
+			class="-m-1.5 rounded-md p-1.5 hover:text-accent"
+		>
+			<!-- Moon (shown in light mode) -->
+			<svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+			</svg>
+			<!-- Sun (shown in dark mode) -->
+			<svg class="hidden size-5 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+				<circle cx="12" cy="12" r="4"></circle>
+				<path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+			</svg>
+		</button>
+	</nav>
+</header>
+
+<script>
+	const root = document.documentElement;
+	const button = document.getElementById('theme-toggle') as HTMLButtonElement;
+
+	const sync = () => {
+		const dark = root.dataset.theme === 'dark';
+		button.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
+	};
+
+	button.hidden = false;
+	sync();
+
+	const toggle = () => {
+		const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+		root.dataset.theme = next;
+		try {
+			localStorage.setItem('theme', next);
+		} catch {}
+		sync();
+	};
+
+	button.addEventListener('click', () => {
+		// Cross-fade the whole page between themes, like the system switch does.
+		// A fade isn't motion, so it stays on with "reduce motion" (macOS itself uses fades then).
+		// Browsers without View Transitions switch instantly.
+		if ('startViewTransition' in document) {
+			document.startViewTransition(toggle);
+		} else {
+			toggle();
+		}
+	});
+</script>

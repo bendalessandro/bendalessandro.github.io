@@ -1,0 +1,109 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getProjects, statusLabel, formatMonth, type Project } from '../../lib/projects';
+
+export async function getStaticPaths() {
+	const projects = await getProjects();
+	return projects.map((project) => ({ params: { id: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props as { project: Project };
+const { data } = project;
+const { Content, headings } = await render(project);
+
+// Unfinished projects have a Results heading but nothing to jump to yet.
+const hasResults = data.status !== 'in-progress' && headings.some((h) => h.slug === 'results');
+
+// Which images in the write-up are charts or diagrams, not photos (JPG). By position, for the script below.
+const plots = [...(project.body ?? '').matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)]
+	.flatMap(([, src], i) => (/\.(png|svg)$/.test(src) ? [i] : []));
+
+// Short facts share a row on phones.
+const facts = [
+	{ label: 'Team', value: data.team },
+	{ label: 'When', value: data.when ?? formatMonth(data.date), short: true },
+	{ label: 'Status', value: statusLabel[data.status], short: true },
+	{ label: 'Tools', value: data.tools.join(', ') },
+].filter(({ value }) => value);
+---
+
+<BaseLayout title={`${data.title} · Ben D'Alessandro`} description={data.summary}>
+	<main class="w-full flex-1 px-6 pt-10 pb-20 sm:px-10 sm:pt-14 lg:px-16">
+		<div class="flex gap-x-6">
+			<a href="/projects/" class="text-accent underline-offset-4 hover:underline">← All projects</a>
+			{hasResults && <a href="#results" class="text-accent underline underline-offset-4 hover:decoration-2">Results ↓</a>}
+		</div>
+
+		{/* Long titles are set smaller. */}
+		<h1 class:list={['mt-6 max-w-5xl leading-[1.05] font-bold tracking-tighter text-balance', data.title.length > 80 ? 'text-3xl sm:text-5xl' : 'text-4xl sm:text-6xl']}>
+			{data.title}
+			{data.draft && <span class="ml-2 text-base font-normal tracking-normal text-muted">Draft</span>}
+		</h1>
+		<p class="mt-5 max-w-3xl text-xl leading-relaxed text-muted">{data.summary}</p>
+
+		<div class="mt-12 grid gap-x-16 gap-y-12 lg:grid-cols-[15rem_minmax(0,44rem)]">
+			<dl class="grid grid-cols-2 content-start gap-x-8 gap-y-4 lg:grid-cols-1">
+				<div class="col-span-full">
+					<dt class="text-muted">Role</dt>
+					<dd>{data.role}</dd>
+				</div>
+				{
+					data.links.length > 0 && (
+						<div class="col-span-full">
+							<dt class="text-muted">Links</dt>
+							<dd class="flex flex-wrap gap-x-4">
+								{data.links.map((link) => (
+									<a href={link.href} class="text-accent underline underline-offset-4">{link.label}</a>
+								))}
+							</dd>
+						</div>
+					)
+				}
+				{
+					facts.map(({ label, value, short }) => (
+						<div class:list={[!short && 'col-span-full']}>
+							<dt class="text-muted">{label}</dt>
+							<dd>{value}</dd>
+						</div>
+					))
+				}
+			</dl>
+
+			<div class="min-w-0">
+				<article class="writeup text-lg" data-plots={JSON.stringify(plots)}>
+					<Content />
+				</article>
+				<p class="mt-14 border-t border-muted/30 pt-6">
+					<a href="/projects/" class="text-accent underline-offset-4 hover:underline">← All projects</a>
+				</p>
+			</div>
+		</div>
+	</main>
+</BaseLayout>
+
+<script>
+	// Link each image to its full-size file, so dense charts and posters can be read on a phone.
+	const article = document.querySelector<HTMLElement>('.writeup')!;
+	const plots = new Set<number>(JSON.parse(article.dataset.plots!));
+
+	article.querySelectorAll('img').forEach((img, i) => {
+		const link = document.createElement('a');
+		link.href = img.src;
+		link.className = plots.has(i) ? 'zoom plot' : 'zoom';
+		link.setAttribute('aria-label', `Open full size: ${img.alt}`);
+		img.replaceWith(link);
+		link.append(img);
+
+		// Say so under single images too; phones have no hover cursor. Hidden from screen readers, which get the link above.
+		const caption = link.parentElement?.nextElementSibling;
+		if (!link.closest('.photo-pair') && caption?.matches('p:has(> em:first-child)')) {
+			const open = document.createElement('a');
+			open.href = img.src;
+			open.textContent = 'Open full size';
+			open.tabIndex = -1;
+			open.ariaHidden = 'true';
+			caption.append(document.createElement('br'), open);
+		}
+	});
+</script>

@@ -1,1 +1,168 @@
 @import "tailwindcss";
+
+/* Theme: light by default, dark when <html data-theme="dark"> (set by the header toggle).
+   Ignores the system setting. `dark:` classes follow the toggle too. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+	color-scheme: light;
+	--paper: #f3f6f5;
+	--ink: #12211f;
+	--muted: #566764;
+	--accent: #1f6e6a;
+	--figure: #ffffff;
+}
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--paper: #0f1b1b;
+	--ink: #e4ecea;
+	--muted: #93a5a2;
+	--accent: #6fb3ad;
+	/* Still light: charts have dark text. */
+	--figure: #d0dcd9;
+}
+
+/* Makes text-muted, bg-paper, font-name and so on follow the theme. */
+@theme inline {
+	--color-paper: var(--paper);
+	--color-ink: var(--ink);
+	--color-muted: var(--muted);
+	--color-accent: var(--accent);
+	--color-figure: var(--figure);
+	--font-sans: var(--font-schibsted);
+	--font-name: var(--font-host);
+}
+
+@layer base {
+	:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 4px;
+	}
+}
+
+/* Theme-toggle cross-fade (see Header.astro). */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 350ms;
+	animation-timing-function: ease-in-out;
+}
+
+/* Styles for Markdown project write-ups (Tailwind resets headings and lists). */
+@layer components {
+	.writeup {
+		line-height: 1.75;
+	}
+	.writeup > * + * {
+		margin-top: 1.25em;
+	}
+	.writeup h2 {
+		margin-top: 2.25em;
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.2;
+		letter-spacing: -0.025em;
+	}
+	.writeup > :first-child {
+		margin-top: 0;
+	}
+	.writeup h3 {
+		margin-top: 1.75em;
+		font-size: 1.25rem;
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: -0.015em;
+	}
+	.writeup ul {
+		list-style: disc;
+		padding-left: 1.25em;
+	}
+	.writeup ol {
+		list-style: decimal;
+		padding-left: 1.25em;
+	}
+	.writeup li + li {
+		margin-top: 0.35em;
+	}
+	.writeup a {
+		color: var(--accent);
+		text-decoration: underline;
+		text-underline-offset: 4px;
+	}
+	.writeup strong {
+		font-weight: 600;
+	}
+	.writeup img {
+		margin-inline: auto;
+	}
+	/* Added by the script in [id].astro. */
+	.writeup .zoom {
+		display: block;
+		width: fit-content;
+		margin-inline: auto;
+		cursor: zoom-in;
+	}
+	/* Tones down white chart backgrounds in dark mode. */
+	:root[data-theme='dark'] .writeup .plot {
+		isolation: isolate;
+		background: var(--figure);
+	}
+	:root[data-theme='dark'] .writeup .plot img {
+		mix-blend-mode: multiply;
+	}
+	/* Captions: an italic paragraph right after an image. */
+	.writeup p:has(> img, > .zoom) + p:has(> em:first-child) {
+		margin-top: 0.75em;
+		text-align: center;
+		text-wrap: balance;
+		color: var(--muted);
+		font-size: 0.9375rem;
+		line-height: 1.5;
+	}
+	/* Two photos side by side at equal height. Set --a and --b to each photo's width / height. */
+	.writeup .photo-pair p:first-child {
+		display: flex;
+		gap: 0.75rem;
+	}
+	.writeup .photo-pair p > :is(img, .zoom) {
+		flex: var(--a) 1 0;
+		min-width: 0;
+	}
+	.writeup .photo-pair p > :last-child {
+		flex-grow: var(--b);
+	}
+	/* A narrower image. */
+	.writeup .figure-small img {
+		width: 34rem;
+	}
+	.writeup :is(.photo-pair, .figure-small) p + p {
+		margin-top: 1.25em;
+	}
+	.writeup code {
+		font-size: 0.9em;
+	}
+	.writeup pre {
+		overflow-x: auto;
+		padding: 1rem;
+		border-radius: 0.5rem;
+		font-size: 0.875rem;
+	}
+	.writeup table {
+		display: block;
+		overflow-x: auto;
+		border-collapse: collapse;
+		font-size: 0.9375rem;
+	}
+	.writeup th,
+	.writeup td {
+		padding: 0.5rem 1rem 0.5rem 0;
+		border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+		text-align: left;
+		vertical-align: top;
+	}
+	.writeup th {
+		font-weight: 600;
+	}
+	.writeup td:first-child {
+		white-space: nowrap;
+	}
+}
