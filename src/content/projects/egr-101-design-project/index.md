@@ -126,6 +126,6 @@ We planned to ask operators to rate how easy the device was to learn, how distra
 
 ## Next Steps
 
-We would test a higher-capacity battery pack and a radar with a longer range. We would also try stronger magnets for the mounts, evaluate whether machining the parts out of aluminum improves their durability, and test the device with telehandler operators on site.
+We are continuing this project in spring 2027. We would like to test a higher-capacity battery pack and a radar with a longer range. We would also like to try stronger magnets for the mounts, evaluate whether machining the parts out of aluminum improves their durability, and test the device with telehandler operators on site.
 
 If I started over, I would involve telehandler operators earlier in the project. I would also set targets for detection range and operating time that better matched our budget and schedule.
