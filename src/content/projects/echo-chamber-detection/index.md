@@ -1,5 +1,5 @@
 ---
-title: Which artificial intelligence and natural language processing techniques are effective at quantifying and identifying echo chambers on the internet?
+title: Detecting Echo Chambers on Reddit
 summary: An NLP pipeline that scores 40 Reddit communities for echo-chamber behavior using topic modeling and BERT classifiers.
 date: 2026-05-28
 when: Summer 2025 – May 2026
@@ -19,7 +19,7 @@ featured: 2
 
 ## Background
 
-For my independent research project at Westtown School, I developed a Python pipeline to measure how concentrated the discussion is in a given Reddit community. I proposed the research question and scoring framework and refined both with feedback from my advisor. I wrote most of the code and presented my research at a Westtown school event.
+For my independent research project at Westtown School, I developed a Python pipeline to measure how concentrated the discussion is in a given Reddit community. I proposed the research question and scoring framework and refined both with feedback from my advisor. I wrote most of the code and presented my research at a Westtown school event. The full title of my paper is “Which artificial intelligence and natural language processing techniques are effective at quantifying and identifying echo chambers on the internet?”
 
 ![Ben D’Alessandro stands beside his blue-and-white Reddit echo-chamber research poster, which sits propped on a wooden table behind a closed laptop.](./reddit-echo-chamber-poster-portrait.jpg)
 

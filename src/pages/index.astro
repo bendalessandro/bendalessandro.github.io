@@ -8,8 +8,8 @@ const featured = await getFeatured();
 ---
 
 <BaseLayout
-	title="Ben D'Alessandro"
-	description="Ben D'Alessandro, first-year at Duke studying engineering and computer science."
+	title="Ben D'Alessandro · Duke Engineering and Computer Science"
+	description="Duke first-year studying engineering and computer science. I design electronics, write software for physical devices, and build mathematical models."
 >
 	<!-- Full-width page: uses the same side padding as the header, no centered column. -->
 	<main class="flex w-full flex-1 flex-col px-6 sm:px-10 lg:px-16">
@@ -50,6 +50,7 @@ const featured = await getFeatured();
 									<h3 class="text-xl leading-snug text-balance font-semibold tracking-tight underline-offset-4 group-hover:text-accent group-hover:underline">
 										{data.title}
 									</h3>
+									<p class="mt-2 leading-relaxed">{data.summary}</p>
 									</div>
 								</a>
 							</li>
